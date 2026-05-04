@@ -29,6 +29,9 @@ from monai.transforms import (
 from monai.data import Dataset, DataLoader, pad_list_data_collate, decollate_batch
 from monai.inferers import SlidingWindowInferer
 from monai.utils import set_determinism
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ============================================================================
 # CUSTOM TRANSFORMS / COLLATE
@@ -59,8 +62,9 @@ def safe_collate_fn(batch):
 # CONFIGURAÇÃO
 # ============================================================================
 
-DATASET_PATH = r"G:\Meu Drive\MONAI\ProjetoMonai\ISLES-2022\ISLES-2022"
-OUTPUT_PATH = r"G:\Meu Drive\MONAI\ProjetoMonai\training_output"
+_BASE        = os.getenv("BASE_PATH", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATASET_PATH = os.getenv("DATASET_PATH")
+OUTPUT_PATH  = os.path.join(_BASE, "training_output")
 os.makedirs(OUTPUT_PATH, exist_ok=True)
 
 set_determinism(seed=42)

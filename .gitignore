@@ -39,6 +39,9 @@ tempCodeRunnerFile.py
 *.tmp
 *.log
 
+# Variáveis de ambiente locais (cada pessoa tem o seu)
+.env
+
 # Claude Code (configurações locais)
 .claude/
 

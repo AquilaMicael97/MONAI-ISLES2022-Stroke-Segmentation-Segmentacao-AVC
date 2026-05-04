@@ -19,14 +19,18 @@ from monai.transforms import (
     NormalizeIntensityd, EnsureTyped, AsDiscrete,
 )
 from monai.inferers import SlidingWindowInferer
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ============================================================================
 # CONFIGURAÇÃO
 # ============================================================================
 
-DATASET_PATH = r"G:\Meu Drive\MONAI\ProjetoMonai\ISLES-2022\ISLES-2022"
-MODEL_PATH   = r"G:\Meu Drive\MONAI\ProjetoMonai\training_output_segresnet\best_model_segresnet.pt"
-OUTPUT_PATH  = r"G:\Meu Drive\MONAI\ProjetoMonai\training_output_segresnet\visualizacoes"
+_BASE        = os.getenv("BASE_PATH", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATASET_PATH = os.getenv("DATASET_PATH")
+MODEL_PATH   = os.getenv("SEGRESNET_MODEL_PATH", os.path.join(_BASE, "training_output_segresnet", "best_model_segresnet.pt"))
+OUTPUT_PATH  = os.path.join(_BASE, "training_output_segresnet", "visualizacoes")
 os.makedirs(OUTPUT_PATH, exist_ok=True)
 
 DEVICE   = torch.device('cuda' if torch.cuda.is_available() else 'cpu')

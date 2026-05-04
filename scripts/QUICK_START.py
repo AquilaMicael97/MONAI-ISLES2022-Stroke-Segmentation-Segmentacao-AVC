@@ -8,6 +8,9 @@ import torch
 import numpy as np
 from pathlib import Path
 from glob import glob
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ============================================================================
 # Verificar Ambiente
@@ -33,7 +36,8 @@ else:
     print("⚠️  GPU não detectada (usará CPU, mais lento)")
 
 # Check Dataset
-DATASET_PATH = r"G:\Meu Drive\MONAI\ProjetoMonai\ISLES-2022\ISLES-2022"
+_BASE        = os.getenv("BASE_PATH", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATASET_PATH = os.getenv("DATASET_PATH")
 if os.path.exists(DATASET_PATH):
     print(f"✅ Dataset encontrado: {DATASET_PATH}")
     num_cases = len([d for d in os.listdir(DATASET_PATH) if d.startswith('sub-strokecase')])
@@ -122,7 +126,7 @@ if os.path.exists(DATASET_PATH):
                 axes[idx].axis('off')
 
             plt.tight_layout()
-            output_file = r"G:\Meu Drive\MONAI\ProjetoMonai\dwi_sample.png"
+            output_file = os.path.join(_BASE, "dwi_sample.png")
             plt.savefig(output_file, dpi=100, bbox_inches='tight')
             print(f"\n✅ Visualização salva em: {output_file}")
 

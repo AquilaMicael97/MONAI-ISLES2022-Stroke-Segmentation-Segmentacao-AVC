@@ -11,12 +11,16 @@ from pathlib import Path
 from glob import glob
 import nibabel as nib
 from collections import defaultdict
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ============================================================================
 # CONFIGURAÇÃO
 # ============================================================================
 
-DATASET_PATH = r"G:\Meu Drive\MONAI\ProjetoMonai\ISLES-2022\ISLES-2022"
+_BASE        = os.getenv("BASE_PATH", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATASET_PATH = os.getenv("DATASET_PATH")
 
 # ============================================================================
 # 1. EXPLORAR ESTRUTURA DO DATASET
@@ -190,7 +194,7 @@ def visualize_case(volumes, case_name):
         plt.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
 
     plt.tight_layout()
-    output_path = r"G:\Meu Drive\MONAI\ProjetoMonai\visualizacao_caso.png"
+    output_path = os.path.join(_BASE, "visualizacao_caso.png")
     plt.savefig(output_path, dpi=100, bbox_inches='tight')
     print(f"\n✅ Visualização salva em: {output_path}")
 

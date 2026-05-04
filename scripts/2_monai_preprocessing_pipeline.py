@@ -8,6 +8,9 @@ import json
 from glob import glob
 import matplotlib.pyplot as plt
 from typing import Dict, List
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from monai.transforms import (
     Compose,
@@ -62,8 +65,9 @@ def safe_collate_fn(batch):
 # CONFIGURAÇÃO
 # ============================================================================
 
-DATASET_PATH = r"G:\Meu Drive\MONAI\ProjetoMonai\ISLES-2022\ISLES-2022"
-OUTPUT_PATH = r"G:\Meu Drive\MONAI\ProjetoMonai\preprocessed"
+_BASE        = os.getenv("BASE_PATH", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATASET_PATH = os.getenv("DATASET_PATH")
+OUTPUT_PATH  = os.path.join(_BASE, "preprocessed")
 
 # Criar pasta de saída
 os.makedirs(OUTPUT_PATH, exist_ok=True)

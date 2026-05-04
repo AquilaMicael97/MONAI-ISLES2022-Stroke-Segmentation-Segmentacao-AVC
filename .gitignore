@@ -1,0 +1,48 @@
+# Dataset médico — não versionar (arquivos grandes)
+ISLES-2022/
+ISLES-2022.zip
+preprocessed/
+
+# Pesos de modelos treinados — arquivos binários grandes
+**/*.pt
+**/*.pth
+**/*.onnx
+
+# Saídas geradas — podem ser regeneradas
+training_output/best_model.pt
+training_output/finetuned_model.pt
+training_output_segresnet/best_model_segresnet.pt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Ambientes virtuais
+venv/
+env/
+.venv/
+
+# IDEs
+.vscode/
+.idea/
+*.code-workspace
+
+# Temporários
+tempCodeRunnerFile.py
+*.tmp
+*.log
+
+# Claude Code (configurações locais)
+.claude/
+
+# Google Drive links
+*.gdoc
+*.gsheet
+*.gslides

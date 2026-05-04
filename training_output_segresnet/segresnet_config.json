@@ -1,0 +1,11 @@
+{
+  "num_epochs": 50,
+  "batch_size": 1,
+  "learning_rate": 0.0001,
+  "weight_decay": 1e-05,
+  "val_interval": 5,
+  "early_stopping_patience": 20,
+  "device": "cuda",
+  "num_workers": 0,
+  "use_amp": true
+}

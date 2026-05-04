@@ -42,9 +42,6 @@ tempCodeRunnerFile.py
 # Variáveis de ambiente locais (cada pessoa tem o seu)
 .env
 
-# Claude Code (configurações locais)
-.claude/
-
 # Google Drive links
 *.gdoc
 *.gsheet
